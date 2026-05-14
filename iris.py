@@ -58,3 +58,13 @@ predictions = model.predict(X_test)
 predicted_classes = predictions.argmax(axis=1)
 print("Prediksi:", predicted_classes)
 print("Label Asli:", y_test)
+
+# Buat confusion matrix
+cm = confusion_matrix(y_test, predicted_classes)
+# Visualisasikan confusion matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_encoder.classes_, yticklabels=label_encoder.classes_)
+plt.xlabel('Predicted')
+plt.ylabel('True')
+plt.title('Confusion Matrix')
+plt.show()
