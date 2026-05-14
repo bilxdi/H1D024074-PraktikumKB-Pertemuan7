@@ -16,3 +16,6 @@ y = dataset.iloc[:, -1].values # Kolom terakhir sebagai label
 # Mengonversi label dari string menjadi numerik
 label_encoder = LabelEncoder()
 y = label_encoder.fit_transform(y) # Mengubah label jadi 0, 1, 2
+
+# Memisahkan dataset menjadi data latih dan data validasi dengan rasio 80:20
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
