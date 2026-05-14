@@ -19,3 +19,12 @@ y = label_encoder.fit_transform(y) # Mengubah label jadi 0, 1, 2
 
 # Memisahkan dataset menjadi data latih dan data validasi dengan rasio 80:20
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Membuat model neural network
+model = Sequential([
+    Input(shape=X_train.shape[1:]),
+    Dense(1000, activation='relu'),
+    Dense(500, activation='relu'),
+    Dense(300, activation='relu'),
+    Dense(3, activation='softmax')
+])
