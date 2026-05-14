@@ -28,3 +28,12 @@ model = Sequential([
     Dense(300, activation='relu'),
     Dense(3, activation='softmax')
 ])
+
+model.summary()
+
+# Kompilasi model dengan adam
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
