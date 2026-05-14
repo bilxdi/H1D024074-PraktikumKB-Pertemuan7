@@ -50,3 +50,11 @@ history = model.fit(
 loss, accuracy = model.evaluate(X_test, y_test)
 print(f"Loss: {loss}, Accuracy: {accuracy}")
 pd.DataFrame(history.history).plot(figsize=(10,6))
+
+# Lakukan prediksi pada data baru
+predictions = model.predict(X_test)
+
+# Mengambil indeks dari nilai probabilitas tertinggi untuk setiap prediksi
+predicted_classes = predictions.argmax(axis=1)
+print("Prediksi:", predicted_classes)
+print("Label Asli:", y_test)
