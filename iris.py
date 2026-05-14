@@ -68,3 +68,23 @@ plt.xlabel('Predicted')
 plt.ylabel('True')
 plt.title('Confusion Matrix')
 plt.show()
+
+# Fungsi untuk memprediksi data input baru
+def predict_new_data():
+    sepal_length = float(input("Masukkan sepal length: "))
+    sepal_width = float(input("Masukkan sepal width: "))
+    petal_length = float(input("Masukkan petal length: "))
+    petal_width = float(input("Masukkan petal width: "))
+
+    # Membuat data array baru
+    new_data = np.array([[sepal_length, sepal_width, petal_length, petal_width]])
+
+    # Melakukan prediksi
+    prediction = model.predict(new_data)
+    predicted_class = prediction.argmax(axis=1)
+
+    # Mengonversi hasil prediksi numerik menjadi label asli
+    predicted_label = label_encoder.inverse_transform(predicted_class)
+    print(f"Prediksi kelas: {predicted_label[0]}")
+
+predict_new_data()
