@@ -1,6 +1,6 @@
 import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Input
+from keras.models import Sequential
+from keras.layers import Dense, Input
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import LabelEncoder
@@ -59,15 +59,15 @@ predicted_classes = predictions.argmax(axis=1)
 print("Prediksi:", predicted_classes)
 print("Label Asli:", y_test)
 
-# Buat confusion matrix
-cm = confusion_matrix(y_test, predicted_classes)
-# Visualisasikan confusion matrix
-plt.figure(figsize=(8, 6))
-sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_encoder.classes_, yticklabels=label_encoder.classes_)
-plt.xlabel('Predicted')
-plt.ylabel('True')
-plt.title('Confusion Matrix')
-plt.show()
+# # Buat confusion matrix
+# cm = confusion_matrix(y_test, predicted_classes)
+# # Visualisasikan confusion matrix
+# plt.figure(figsize=(8, 6))
+# sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_encoder.classes_, yticklabels=label_encoder.classes_)
+# plt.xlabel('Predicted')
+# plt.ylabel('True')
+# plt.title('Confusion Matrix')
+# plt.show()
 
 # Fungsi untuk memprediksi data input baru
 def predict_new_data():
