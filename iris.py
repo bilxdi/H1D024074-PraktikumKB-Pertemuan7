@@ -5,6 +5,9 @@ import pandas as pd
 import numpy as np
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # Muat dataset iris dari file CSV/data
 dataset = pd.read_csv('http://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data', header=None, sep=',')
@@ -59,15 +62,15 @@ predicted_classes = predictions.argmax(axis=1)
 print("Prediksi:", predicted_classes)
 print("Label Asli:", y_test)
 
-# # Buat confusion matrix
-# cm = confusion_matrix(y_test, predicted_classes)
-# # Visualisasikan confusion matrix
-# plt.figure(figsize=(8, 6))
-# sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_encoder.classes_, yticklabels=label_encoder.classes_)
-# plt.xlabel('Predicted')
-# plt.ylabel('True')
-# plt.title('Confusion Matrix')
-# plt.show()
+# Buat confusion matrix
+cm = confusion_matrix(y_test, predicted_classes)
+# Visualisasikan confusion matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_encoder.classes_, yticklabels=label_encoder.classes_)
+plt.xlabel('Predicted')
+plt.ylabel('True')
+plt.title('Confusion Matrix')
+plt.show()
 
 # Fungsi untuk memprediksi data input baru
 def predict_new_data():
